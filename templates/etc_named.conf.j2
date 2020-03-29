@@ -57,6 +57,13 @@ options {
     clients { {{ bind_dns64_clients|join('; ') }};  };
   };
 {% endif %}
+
+{% if bind_response_policy is defined %}
+
+  response-policy {zone "{{ bind_response_policy }}";};
+{% endif %}
+
+
 };
 
 {% if bind_statistics_channels %}

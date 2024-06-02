@@ -75,7 +75,6 @@
   command: date -u +%s
   register: timestamp
   changed_when: false
-  run_once: true
   check_mode: false
   tags: bind
 

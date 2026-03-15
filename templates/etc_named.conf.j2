@@ -63,6 +63,14 @@ options {
   response-policy {zone "{{ bind_response_policy }}";};
 {% endif %}
 
+{% if bind_rate_limit is defined %}
+  rate-limit {
+    {% for rule in bind_rate_limit %}
+    {{ rule }};
+    {% endfor %}
+  };
+{% endif %}
+
 
 };
 

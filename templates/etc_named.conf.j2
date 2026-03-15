@@ -59,7 +59,6 @@ options {
 {% endif %}
 
 {% if bind_response_policy is defined %}
-
   response-policy {zone "{{ bind_response_policy }}";};
 {% endif %}
 
@@ -69,6 +68,11 @@ options {
     {{ rule }};
     {% endfor %}
   };
+{% endif %}
+
+{% if bind_minimal_responses is defined %}
+  # Enable minimal responses
+  minimal-responses yes;
 {% endif %}
 
 

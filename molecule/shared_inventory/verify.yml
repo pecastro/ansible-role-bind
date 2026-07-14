@@ -13,7 +13,7 @@
 
     - name: Set local_dns variable for dig
       set_fact:
-        local_dns: "{{ '@' + ansible_default_ipv4.address }}"
+         local_dns: "{{ '@' + ansible_facts['default_ipv4']['address'] }}"
 
     - name: IPv4 Forward lookups
       assert:

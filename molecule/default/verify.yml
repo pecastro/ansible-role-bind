@@ -15,6 +15,10 @@
       set_fact:
          local_dns: "{{ '@' + ansible_facts.get('default_ipv4', {}).get('address', '127.0.0.1') }}"
 
+    - name: Debug Facts
+      debug:
+        var: ansible_facts['default_ipv4']
+
     - name: Debug dig result
       debug:
         msg: "dig ns1.acme-inc.com @{{ ansible_facts.get('default_ipv4', {}).get('address', '127.0.0.1') }} returns {{ lookup('dig', 'ns1.acme-inc.com', local_dns) }}"

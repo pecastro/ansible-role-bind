@@ -13,10 +13,14 @@
 
     - name: Set local_dns variable for dig
       set_fact:
-          local_dns: "{{ '@' + ansible_facts.get('default_ipv4', {}).get('address', '127.0.0.1') }}"
+         local_dns: "{{ '@' + ansible_facts.get('default_ipv4', {}).get('address', '127.0.0.1') }}"
 
+    - name: Debug dig result
+      debug:
+        msg: "dig ns1.acme-inc.com @{{ ansible_facts.get('default_ipv4', {}).get('address', '127.0.0.1') }} returns {{ lookup('dig', 'ns1.acme-inc.com', local_dns) }}"
 
     - name: IPv4 Forward lookups
+
       assert:
         that:
           - lookup('dig', 'ns1.acme-inc.com', local_dns )    == '10.11.0.1'

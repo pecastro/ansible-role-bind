@@ -24,6 +24,8 @@
         msg:
           - "default_ipv4: {{ ansible_facts.get('default_ipv4') }}"
           - "ansible_default_ipv4: {{ ansible_facts.get('ansible_default_ipv4') }}"
+          - "all_ipv4: {{ ansible_facts.get('ansible_all_ipv4_addresses') }}"
+
 
 
     - name: Debug dig result

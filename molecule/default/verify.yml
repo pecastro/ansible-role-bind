@@ -11,6 +11,10 @@
         gather_subset:
           - 'network'
 
+    - name: Debug All Facts
+      debug:
+        var: ansible_facts
+
     - name: Set local_dns variable for dig
       set_fact:
          local_dns: "{{ '@' + ansible_facts.get('default_ipv4', {}).get('address', '127.0.0.1') }}"

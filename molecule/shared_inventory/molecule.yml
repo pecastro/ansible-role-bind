@@ -25,7 +25,8 @@ platforms:
     networks:
       - name: bind
         ipv4_address: "10.11.0.4"
-    image: "geerlingguy/docker-${MOLECULE_DISTRO:-centos8}-ansible:latest"
+    image: "geerlingguy/docker-${MOLECULE_DISTRO:-fedora44}-ansible:latest"
+    cgroupns_mode: host
     command: ${MOLECULE_DOCKER_COMMAND:-""}
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
@@ -44,7 +45,8 @@ platforms:
     networks:
       - name: bind
         ipv4_address: "10.11.0.5"
-    image: "geerlingguy/docker-${MOLECULE_DISTRO:-centos8}-ansible:latest"
+    image: "geerlingguy/docker-${MOLECULE_DISTRO:-fedora44}-ansible:latest"
+    cgroupns_mode: host
     command: ${MOLECULE_DOCKER_COMMAND:-""}
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
@@ -60,10 +62,14 @@ provisioner:
   name: ansible
   config_options:
     defaults:
-      interpreter_python: auto_legacy_silent
       callback_whitelist: profile_tasks
+      gathering: smart
+      fact_caching: jsonfile
+      fact_caching_connection: /tmp
+      inject_facts_as_vars: False
     ssh_connection:
       pipelining: true
+
 
 # Runs the verify.yml playbook
 verifier:

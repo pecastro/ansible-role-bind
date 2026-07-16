@@ -27,7 +27,7 @@ platforms:
         ipv4_address: "10.11.0.4"
     image: "geerlingguy/docker-${MOLECULE_DISTRO:-fedora44}-ansible:latest"
     cgroupns_mode: host
-    command: ${MOLECULE_DOCKER_COMMAND:-""}
+    ansible.builtin.command: ${MOLECULE_DOCKER_COMMAND:-""}
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - ${PWD}:/etc/ansible/roles/bertvv.bind:ro
@@ -47,7 +47,7 @@ platforms:
         ipv4_address: "10.11.0.5"
     image: "geerlingguy/docker-${MOLECULE_DISTRO:-fedora44}-ansible:latest"
     cgroupns_mode: host
-    command: ${MOLECULE_DOCKER_COMMAND:-""}
+    ansible.builtin.command: ${MOLECULE_DOCKER_COMMAND:-""}
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - ${PWD}:/etc/ansible/roles/bertvv.bind:ro
@@ -66,7 +66,7 @@ provisioner:
       gathering: smart
       fact_caching: jsonfile
       fact_caching_connection: /tmp
-      inject_facts_as_vars: False
+      inject_facts_as_vars: false
     ssh_connection:
       pipelining: true
 

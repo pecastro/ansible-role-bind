@@ -29,7 +29,7 @@ platforms:
     image: "geerlingguy/docker-${MOLECULE_DISTRO:-fedora44}-ansible:latest"
     cgroupns_mode: host
     # Command to execute when the container starts
-    command: ${MOLECULE_DOCKER_COMMAND:-""}
+    ansible.builtin.command: ${MOLECULE_DOCKER_COMMAND:-""}
     # Volumes to mount within the container. Important to enable systemd
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
@@ -52,7 +52,7 @@ platforms:
         ipv4_address: "10.11.0.2"
     image: "geerlingguy/docker-${MOLECULE_DISTRO:-fedora44}-ansible:latest"
     cgroupns_mode: host
-    command: ${MOLECULE_DOCKER_COMMAND:-""}
+    ansible.builtin.command: ${MOLECULE_DOCKER_COMMAND:-""}
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - ${PWD}:/etc/ansible/roles/bertvv.bind:ro
@@ -70,7 +70,7 @@ platforms:
         ipv4_address: "10.11.0.3"
     image: "geerlingguy/docker-${MOLECULE_DISTRO:-fedora44}-ansible:latest"
     cgroupns_mode: host
-    command: ${MOLECULE_DOCKER_COMMAND:-""}
+    ansible.builtin.command: ${MOLECULE_DOCKER_COMMAND:-""}
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:rw
       - ${PWD}:/etc/ansible/roles/bertvv.bind:ro
@@ -90,7 +90,7 @@ provisioner:
       gathering: smart
       fact_caching: jsonfile
       fact_caching_connection: /tmp
-      inject_facts_as_vars: False
+      inject_facts_as_vars: false
     ssh_connection:
       pipelining: true
 

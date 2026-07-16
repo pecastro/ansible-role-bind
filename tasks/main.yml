@@ -1,5 +1,8 @@
 ---
 
+- name: Gather facts
+  setup:
+
 # Initialise distribution-specific variables
 - name: Source specific variables
   include_vars: "{{ item }}"

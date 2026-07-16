@@ -1,6 +1,7 @@
 ---
 
 # List of zones for which this name server is authoritative
+bind_service: named
 bind_zones: []
 
 # List of acls.

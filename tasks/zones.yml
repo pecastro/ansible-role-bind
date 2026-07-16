@@ -91,7 +91,7 @@
     ((item.type is defined and item.type == 'primary') or
     (item.type is not defined and item.primaries is defined and
     (host_all_addresses | intersect(item.primaries) | length > 0)))
-  notify: reload bind
+  notify: Reload bind
   tags: bind
 
 - name: Create reverse lookup zone file
@@ -116,7 +116,7 @@
     ((item[0].type is defined and item[0].type == 'primary') or
     (item[0].type is not defined and item[0].primaries is defined and
     (host_all_addresses | intersect(item[0].primaries) | length > 0)))
-  notify: reload bind
+  notify: Reload bind
   tags: bind
 
 - name: Create reverse IPv6 lookup zone file
@@ -141,5 +141,5 @@
     ((item[0].type is defined and item[0].type == 'primary') or
     (item[0].type is not defined and item[0].primaries is defined and
     (host_all_addresses | intersect(item[0].primaries) | length > 0)))
-  notify: reload bind
+  notify: Reload bind
   tags: bind
